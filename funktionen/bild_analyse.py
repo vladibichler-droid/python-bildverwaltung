@@ -5,6 +5,7 @@ def analysiere_bilder():
     bilder_ordner = "bilder"
     export_ordner = "exports"
     bericht_datei = "bericht.txt"
+    sortier_ordner = "sortiert"
 
     bild_endungen = [".jpg", ".jpeg", ".png", ".heic", ".gif", ".webp"]
 
@@ -26,20 +27,53 @@ def analysiere_bilder():
             else:
                 dateitypen[endung] = 1
 
-    gesamtgroesse_mb = 0
+    if not os.path.exists(sortier_ordner):
+        os.mkdir(sortier_ordner)
 
+    for endung in dateitypen:
+        ordner_name = endung.replace(".", "").upper()
+        ordner_pfad = os.path.join(sortier_ordner, ordner_name)
+
+        if not os.path.exists(ordner_pfad):
+            os.mkdir(ordner_pfad)
+
+    gesamtgroesse_mb = 0
     groesstes_bild = ""
     groesste_groesse_mb = 0
-
     kleinstes_bild = ""
     kleinste_groesse_mb = float("inf")
-
     bilder_mit_groesse = []
 
     ausgabe = []
 
     ausgabe.append("Bildanalyse-Bericht")
     ausgabe.append("===================")
+    ausgabe.append("")
+
+    ausgabe.append("TESTMODUS")
+    ausgabe.append("Es werden keine Bilder kopiert oder verschoben.")
+    ausgabe.append("")
+
+    ausgabe.append("Automatisch erstellte Ordner:")
+    ausgabe.append("")
+    ausgabe.append(sortier_ordner)
+
+    for endung in dateitypen:
+        ordner_name = endung.replace(".", "").upper()
+        ausgabe.append(f"{sortier_ordner}/{ordner_name}")
+
+    ausgabe.append("")
+
+    ausgabe.append("Sortier-Vorschau:")
+    ausgabe.append("")
+
+    for bild in bilder:
+        endung = os.path.splitext(bild.lower())[1]
+        ordner_name = endung.replace(".", "").upper()
+        ziel_ordner = os.path.join(sortier_ordner, ordner_name)
+
+        ausgabe.append(f"{bild} -> {ziel_ordner}")
+
     ausgabe.append("")
 
     ausgabe.append("Dateitypen:")
@@ -60,7 +94,6 @@ def analysiere_bilder():
         groesse_mb = groesse_bytes / 1024 / 1024
 
         gesamtgroesse_mb += groesse_mb
-
         bilder_mit_groesse.append((bild, groesse_mb))
 
         if groesse_mb > groesste_groesse_mb:

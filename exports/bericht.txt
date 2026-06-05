@@ -1,6 +1,21 @@
 Bildanalyse-Bericht
 ===================
 
+TESTMODUS
+Es werden keine Bilder kopiert oder verschoben.
+
+Automatisch erstellte Ordner:
+
+sortiert
+sortiert/PNG
+sortiert/JPEG
+
+Sortier-Vorschau:
+
+0E4034E9-B674-42B5-B260-805B79ADC575.png -> sortiert/PNG
+0A2FF07E-A412-4B18-BDB1-7646ACE9652C.png -> sortiert/PNG
+0ED08539-FB35-4FFE-85C0-BCAD7343C0AE_1_105_c.jpeg -> sortiert/JPEG
+
 Dateitypen:
 
 .png: 2
