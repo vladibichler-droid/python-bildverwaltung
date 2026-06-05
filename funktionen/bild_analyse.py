@@ -11,12 +11,20 @@ def analysiere_bilder():
     dateien = os.listdir(bilder_ordner)
 
     bilder = []
+    dateitypen = {}
 
     for datei in dateien:
         datei_klein = datei.lower()
 
         if datei_klein.endswith(tuple(bild_endungen)):
             bilder.append(datei)
+
+            endung = os.path.splitext(datei_klein)[1]
+
+            if endung in dateitypen:
+                dateitypen[endung] += 1
+            else:
+                dateitypen[endung] = 1
 
     gesamtgroesse_mb = 0
 
@@ -32,6 +40,14 @@ def analysiere_bilder():
 
     ausgabe.append("Bildanalyse-Bericht")
     ausgabe.append("===================")
+    ausgabe.append("")
+
+    ausgabe.append("Dateitypen:")
+    ausgabe.append("")
+
+    for endung, anzahl in dateitypen.items():
+        ausgabe.append(f"{endung}: {anzahl}")
+
     ausgabe.append("")
 
     ausgabe.append("Bildinformationen:")

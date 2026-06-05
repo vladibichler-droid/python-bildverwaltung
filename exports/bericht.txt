@@ -1,6 +1,11 @@
 Bildanalyse-Bericht
 ===================
 
+Dateitypen:
+
+.png: 2
+.jpeg: 1
+
 Bildinformationen:
 
 Name: 0E4034E9-B674-42B5-B260-805B79ADC575.png
