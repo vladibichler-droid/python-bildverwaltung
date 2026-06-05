@@ -21,6 +21,9 @@ def analysiere_bilder():
     groesstes_bild = ""
     groesste_groesse_mb = 0
 
+    kleinstes_bild = ""
+    kleinste_groesse_mb = float("inf")
+
     print("Bildinformationen:\n")
 
     for bild in bilder:
@@ -35,6 +38,10 @@ def analysiere_bilder():
             groesste_groesse_mb = groesse_mb
             groesstes_bild = bild
 
+        if groesse_mb < kleinste_groesse_mb:
+            kleinste_groesse_mb = groesse_mb
+            kleinstes_bild = bild
+
         print(f"Name: {bild}")
         print(f"Größe: {groesse_mb:.2f} MB")
         print()
@@ -45,3 +52,7 @@ def analysiere_bilder():
     print("\nGrößtes Bild:")
     print(groesstes_bild)
     print(f"{groesste_groesse_mb:.2f} MB")
+
+    print("\nKleinstes Bild:")
+    print(kleinstes_bild)
+    print(f"{kleinste_groesse_mb:.2f} MB")
