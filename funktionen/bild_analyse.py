@@ -1,4 +1,5 @@
 import os
+import shutil
 
 
 def analysiere_bilder():
@@ -50,8 +51,9 @@ def analysiere_bilder():
     ausgabe.append("===================")
     ausgabe.append("")
 
-    ausgabe.append("TESTMODUS")
-    ausgabe.append("Es werden keine Bilder kopiert oder verschoben.")
+    ausgabe.append("KOPIERMODUS")
+    ausgabe.append("Die Bilder werden kopiert.")
+    ausgabe.append("Die Originale bleiben im Ordner 'bilder'.")
     ausgabe.append("")
 
     ausgabe.append("Automatisch erstellte Ordner:")
@@ -64,13 +66,19 @@ def analysiere_bilder():
 
     ausgabe.append("")
 
-    ausgabe.append("Sortier-Vorschau:")
+    ausgabe.append("Kopierte Bilder:")
     ausgabe.append("")
 
     for bild in bilder:
         endung = os.path.splitext(bild.lower())[1]
         ordner_name = endung.replace(".", "").upper()
+
         ziel_ordner = os.path.join(sortier_ordner, ordner_name)
+
+        quell_pfad = os.path.join(bilder_ordner, bild)
+        ziel_pfad = os.path.join(ziel_ordner, bild)
+
+        shutil.copy2(quell_pfad, ziel_pfad)
 
         ausgabe.append(f"{bild} -> {ziel_ordner}")
 

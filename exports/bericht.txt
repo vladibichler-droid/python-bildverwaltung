@@ -1,8 +1,9 @@
 Bildanalyse-Bericht
 ===================
 
-TESTMODUS
-Es werden keine Bilder kopiert oder verschoben.
+KOPIERMODUS
+Die Bilder werden kopiert.
+Die Originale bleiben im Ordner 'bilder'.
 
 Automatisch erstellte Ordner:
 
@@ -10,7 +11,7 @@ sortiert
 sortiert/PNG
 sortiert/JPEG
 
-Sortier-Vorschau:
+Kopierte Bilder:
 
 0E4034E9-B674-42B5-B260-805B79ADC575.png -> sortiert/PNG
 0A2FF07E-A412-4B18-BDB1-7646ACE9652C.png -> sortiert/PNG
