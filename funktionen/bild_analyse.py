@@ -3,6 +3,8 @@ import os
 
 def analysiere_bilder():
     bilder_ordner = "bilder"
+    export_ordner = "exports"
+    bericht_datei = "bericht.txt"
 
     bild_endungen = [".jpg", ".jpeg", ".png", ".heic", ".gif", ".webp"]
 
@@ -26,7 +28,14 @@ def analysiere_bilder():
 
     bilder_mit_groesse = []
 
-    print("Bildinformationen:\n")
+    ausgabe = []
+
+    ausgabe.append("Bildanalyse-Bericht")
+    ausgabe.append("===================")
+    ausgabe.append("")
+
+    ausgabe.append("Bildinformationen:")
+    ausgabe.append("")
 
     for bild in bilder:
         pfad = os.path.join(bilder_ordner, bild)
@@ -46,20 +55,23 @@ def analysiere_bilder():
             kleinste_groesse_mb = groesse_mb
             kleinstes_bild = bild
 
-        print(f"Name: {bild}")
-        print(f"Größe: {groesse_mb:.2f} MB")
-        print()
+        ausgabe.append(f"Name: {bild}")
+        ausgabe.append(f"Größe: {groesse_mb:.2f} MB")
+        ausgabe.append("")
 
-    print(f"Insgesamt: {len(bilder)} Bilddateien gefunden.")
-    print(f"Gesamtgröße aller Bilder: {gesamtgroesse_mb:.2f} MB")
+    ausgabe.append(f"Insgesamt: {len(bilder)} Bilddateien gefunden.")
+    ausgabe.append(f"Gesamtgröße aller Bilder: {gesamtgroesse_mb:.2f} MB")
+    ausgabe.append("")
 
-    print("\nGrößtes Bild:")
-    print(groesstes_bild)
-    print(f"{groesste_groesse_mb:.2f} MB")
+    ausgabe.append("Größtes Bild:")
+    ausgabe.append(groesstes_bild)
+    ausgabe.append(f"{groesste_groesse_mb:.2f} MB")
+    ausgabe.append("")
 
-    print("\nKleinstes Bild:")
-    print(kleinstes_bild)
-    print(f"{kleinste_groesse_mb:.2f} MB")
+    ausgabe.append("Kleinstes Bild:")
+    ausgabe.append(kleinstes_bild)
+    ausgabe.append(f"{kleinste_groesse_mb:.2f} MB")
+    ausgabe.append("")
 
     bilder_sortiert = sorted(
         bilder_mit_groesse,
@@ -67,10 +79,20 @@ def analysiere_bilder():
         reverse=True
     )
 
-    print("\nBilder nach Größe sortiert:\n")
+    ausgabe.append("Bilder nach Größe sortiert:")
+    ausgabe.append("")
 
     nummer = 1
 
     for bild, groesse_mb in bilder_sortiert:
-        print(f"{nummer}. {bild} - {groesse_mb:.2f} MB")
+        ausgabe.append(f"{nummer}. {bild} - {groesse_mb:.2f} MB")
         nummer += 1
+
+    bericht_pfad = os.path.join(export_ordner, bericht_datei)
+
+    with open(bericht_pfad, "w", encoding="utf-8") as datei:
+        datei.write("\n".join(ausgabe))
+
+    print("\n".join(ausgabe))
+    print("")
+    print(f"Bericht wurde gespeichert unter: {bericht_pfad}")
