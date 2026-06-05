@@ -24,6 +24,8 @@ def analysiere_bilder():
     kleinstes_bild = ""
     kleinste_groesse_mb = float("inf")
 
+    bilder_mit_groesse = []
+
     print("Bildinformationen:\n")
 
     for bild in bilder:
@@ -33,6 +35,8 @@ def analysiere_bilder():
         groesse_mb = groesse_bytes / 1024 / 1024
 
         gesamtgroesse_mb += groesse_mb
+
+        bilder_mit_groesse.append((bild, groesse_mb))
 
         if groesse_mb > groesste_groesse_mb:
             groesste_groesse_mb = groesse_mb
@@ -56,3 +60,17 @@ def analysiere_bilder():
     print("\nKleinstes Bild:")
     print(kleinstes_bild)
     print(f"{kleinste_groesse_mb:.2f} MB")
+
+    bilder_sortiert = sorted(
+        bilder_mit_groesse,
+        key=lambda eintrag: eintrag[1],
+        reverse=True
+    )
+
+    print("\nBilder nach Größe sortiert:\n")
+
+    nummer = 1
+
+    for bild, groesse_mb in bilder_sortiert:
+        print(f"{nummer}. {bild} - {groesse_mb:.2f} MB")
+        nummer += 1
