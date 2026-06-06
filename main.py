@@ -8,7 +8,7 @@ def projektinformationen():
     print("=========================")
     print()
     print("Projekt: Python Bildverwaltung")
-    print("Version: 20C")
+    print("Version: 20D")
     print()
     print("Vorhandene Funktionen:")
     print("- Bilder erkennen")
@@ -26,6 +26,26 @@ def projektinformationen():
     print()
 
 
+def bericht_anzeigen():
+    bericht_pfad = "exports/bericht.txt"
+
+    print()
+    print("=========================")
+    print("Analysebericht")
+    print("=========================")
+    print()
+
+    try:
+        with open(bericht_pfad, "r", encoding="utf-8") as datei:
+            inhalt = datei.read()
+
+        print(inhalt)
+
+    except FileNotFoundError:
+        print("Es wurde noch kein Bericht gefunden.")
+        print("Starte zuerst die Bildanalyse.")
+
+
 def menue():
     while True:
         print()
@@ -35,7 +55,8 @@ def menue():
         print()
         print("1 - Bildanalyse starten")
         print("2 - Projektinformationen")
-        print("3 - Programm beenden")
+        print("3 - Analysebericht anzeigen")
+        print("4 - Programm beenden")
         print()
 
         auswahl = input("Auswahl: ")
@@ -51,6 +72,10 @@ def menue():
             input("Drücke Enter, um zum Menü zurückzukehren...")
 
         elif auswahl == "3":
+            bericht_anzeigen()
+            input("Drücke Enter, um zum Menü zurückzukehren...")
+
+        elif auswahl == "4":
             print()
             print("Programm beendet.")
             break
