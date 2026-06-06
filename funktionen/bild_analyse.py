@@ -1,88 +1,89 @@
+import hashlib
 import os
 import shutil
 
 
+def berechne_datei_hash(dateipfad):
+    hash_wert = hashlib.md5()
+
+    with open(dateipfad, "rb") as datei:
+        for block in iter(lambda: datei.read(4096), b""):
+            hash_wert.update(block)
+
+    return hash_wert.hexdigest()
+
+
 def analysiere_bilder():
     bilder_ordner = "bilder"
+    sortier_ordner = "sortiert"
     export_ordner = "exports"
     bericht_datei = "bericht.txt"
-    sortier_ordner = "sortiert"
 
     bild_endungen = [".jpg", ".jpeg", ".png", ".heic", ".gif", ".webp"]
-
-    print("VERSCHIEBEMODUS")
-    print("Achtung: Bilder werden aus dem Ordner 'bilder' entfernt")
-    print("und in den Ordner 'sortiert' verschoben.")
-    print()
-
-    bestaetigung = input("Möchtest du wirklich verschieben? ja/nein: ")
-
-    if bestaetigung.lower() != "ja":
-        print("Abgebrochen. Es wurde nichts verschoben.")
-        return
-
-    dateien = os.listdir(bilder_ordner)
-
-    bilder = []
-    dateitypen = {}
-
-    for datei in dateien:
-        datei_klein = datei.lower()
-
-        if datei_klein.endswith(tuple(bild_endungen)):
-            bilder.append(datei)
-
-            endung = os.path.splitext(datei_klein)[1]
-
-            if endung in dateitypen:
-                dateitypen[endung] += 1
-            else:
-                dateitypen[endung] = 1
-
-    if not os.path.exists(sortier_ordner):
-        os.mkdir(sortier_ordner)
-
-    for endung in dateitypen:
-        ordner_name = endung.replace(".", "").upper()
-        ordner_pfad = os.path.join(sortier_ordner, ordner_name)
-
-        if not os.path.exists(ordner_pfad):
-            os.mkdir(ordner_pfad)
 
     ausgabe = []
 
     ausgabe.append("Bildanalyse-Bericht")
     ausgabe.append("===================")
     ausgabe.append("")
-    ausgabe.append("VERSCHIEBEMODUS")
-    ausgabe.append("Die Bilder wurden verschoben.")
+    ausgabe.append("DUPLIKAT-PRÜFUNG")
+    ausgabe.append("Es werden keine Dateien gelöscht oder verschoben.")
     ausgabe.append("")
 
-    ausgabe.append("Verschobene Bilder:")
+    bild_pfade = []
+
+    for basis_ordner in [bilder_ordner, sortier_ordner]:
+        if os.path.exists(basis_ordner):
+            for aktueller_ordner, unterordner, dateien in os.walk(basis_ordner):
+                for datei in dateien:
+                    datei_klein = datei.lower()
+
+                    if datei_klein.endswith(tuple(bild_endungen)):
+                        pfad = os.path.join(aktueller_ordner, datei)
+                        bild_pfade.append(pfad)
+
+    hashes = {}
+
+    for pfad in bild_pfade:
+        datei_hash = berechne_datei_hash(pfad)
+
+        if datei_hash in hashes:
+            hashes[datei_hash].append(pfad)
+        else:
+            hashes[datei_hash] = [pfad]
+
+    duplikat_gruppen = []
+
+    for datei_hash, pfade in hashes.items():
+        if len(pfade) > 1:
+            duplikat_gruppen.append(pfade)
+
+    ausgabe.append(f"Geprüfte Bilddateien: {len(bild_pfade)}")
+    ausgabe.append(f"Duplikat-Gruppen gefunden: {len(duplikat_gruppen)}")
     ausgabe.append("")
 
-    for bild in bilder:
-        endung = os.path.splitext(bild.lower())[1]
-        ordner_name = endung.replace(".", "").upper()
+    if len(duplikat_gruppen) == 0:
+        ausgabe.append("Keine Duplikate gefunden.")
+    else:
+        ausgabe.append("Gefundene Duplikate:")
+        ausgabe.append("")
 
-        ziel_ordner = os.path.join(sortier_ordner, ordner_name)
+        nummer = 1
 
-        quell_pfad = os.path.join(bilder_ordner, bild)
-        ziel_pfad = os.path.join(ziel_ordner, bild)
+        for gruppe in duplikat_gruppen:
+            ausgabe.append(f"Duplikat-Gruppe {nummer}:")
 
-        shutil.move(quell_pfad, ziel_pfad)
+            for pfad in gruppe:
+                ausgabe.append(f"- {pfad}")
 
-        ausgabe.append(f"{bild} -> {ziel_ordner}")
-
-    ausgabe.append("")
-    ausgabe.append(f"Insgesamt verschoben: {len(bilder)} Bilddateien")
+            ausgabe.append("")
+            nummer += 1
 
     bericht_pfad = os.path.join(export_ordner, bericht_datei)
 
     with open(bericht_pfad, "w", encoding="utf-8") as datei:
         datei.write("\n".join(ausgabe))
 
-    print()
     print("\n".join(ausgabe))
-    print()
+    print("")
     print(f"Bericht wurde gespeichert unter: {bericht_pfad}")

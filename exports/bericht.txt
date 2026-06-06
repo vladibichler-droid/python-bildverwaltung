@@ -1,13 +1,10 @@
 Bildanalyse-Bericht
 ===================
 
-VERSCHIEBEMODUS
-Die Bilder wurden verschoben.
+DUPLIKAT-PRÜFUNG
+Es werden keine Dateien gelöscht oder verschoben.
 
-Verschobene Bilder:
+Geprüfte Bilddateien: 3
+Duplikat-Gruppen gefunden: 0
 
-0E4034E9-B674-42B5-B260-805B79ADC575.png -> sortiert/PNG
-0A2FF07E-A412-4B18-BDB1-7646ACE9652C.png -> sortiert/PNG
-0ED08539-FB35-4FFE-85C0-BCAD7343C0AE_1_105_c.jpeg -> sortiert/JPEG
-
-Insgesamt verschoben: 3 Bilddateien
+Keine Duplikate gefunden.
