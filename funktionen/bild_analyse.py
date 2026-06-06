@@ -180,21 +180,23 @@ def finder_ordner_auswaehlen():
 
             if datei_klein.endswith(bild_endungen):
                 endung = os.path.splitext(datei_klein)[1]
+                ordner_name = endung.replace(".", "").upper()
 
-                if endung in dateitypen:
-                    dateitypen[endung] += 1
+                if ordner_name in dateitypen:
+                    dateitypen[ordner_name] += 1
                 else:
-                    dateitypen[endung] = 1
+                    dateitypen[ordner_name] = 1
 
         gesamt = sum(dateitypen.values())
 
-        print("Dateitypen:")
+        print("Vorschau der Ordnerstruktur:")
         print()
 
-        for endung, anzahl in dateitypen.items():
-            print(f"{endung}: {anzahl}")
+        for ordner_name, anzahl in dateitypen.items():
+            print(f"{ordner_name}")
+            print(f"└── {anzahl} Bilder")
+            print()
 
-        print()
         print(f"Gefundene Bilddateien gesamt: {gesamt}")
 
     else:
