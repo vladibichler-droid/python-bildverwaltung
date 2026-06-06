@@ -173,13 +173,29 @@ def finder_ordner_auswaehlen():
             ".webp"
         )
 
-        anzahl_bilder = 0
+        dateitypen = {}
 
         for datei in os.listdir(ordner_pfad):
-            if datei.lower().endswith(bild_endungen):
-                anzahl_bilder += 1
+            datei_klein = datei.lower()
 
-        print(f"Gefundene Bilddateien: {anzahl_bilder}")
+            if datei_klein.endswith(bild_endungen):
+                endung = os.path.splitext(datei_klein)[1]
+
+                if endung in dateitypen:
+                    dateitypen[endung] += 1
+                else:
+                    dateitypen[endung] = 1
+
+        gesamt = sum(dateitypen.values())
+
+        print("Dateitypen:")
+        print()
+
+        for endung, anzahl in dateitypen.items():
+            print(f"{endung}: {anzahl}")
+
+        print()
+        print(f"Gefundene Bilddateien gesamt: {gesamt}")
 
     else:
         print("Ordner wurde nicht gefunden ❌")
