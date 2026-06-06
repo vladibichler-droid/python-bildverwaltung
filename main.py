@@ -1,4 +1,8 @@
-from funktionen.bild_analyse import analysiere_bilder, sortiere_bilder_verschieben
+from funktionen.bild_analyse import (
+    analysiere_bilder,
+    sortiere_bilder_verschieben,
+    finder_ordner_auswaehlen,
+)
 
 
 def projektinformationen():
@@ -8,13 +12,13 @@ def projektinformationen():
     print("=========================")
     print()
     print("Projekt: Python Bildverwaltung")
-    print("Version: 20E")
+    print("Version: 21A")
     print()
     print("Vorhandene Funktionen:")
     print("- Bildanalyse")
     print("- Analysebericht anzeigen")
     print("- Bilder nach Dateityp verschieben")
-    print("- Bildauflösung anzeigen")
+    print("- Finder-Ordner auswählen")
     print()
 
 
@@ -45,7 +49,8 @@ def menue():
         print("2 - Projektinformationen")
         print("3 - Analysebericht anzeigen")
         print("4 - Bilder sortieren")
-        print("5 - Programm beenden")
+        print("5 - Finder-Ordner auswählen")
+        print("6 - Programm beenden")
         print()
 
         auswahl = input("Auswahl: ")
@@ -67,6 +72,10 @@ def menue():
             input("\nDrücke Enter, um zum Menü zurückzukehren...")
 
         elif auswahl == "5":
+            finder_ordner_auswaehlen()
+            input("\nDrücke Enter, um zum Menü zurückzukehren...")
+
+        elif auswahl == "6":
             print()
             print("Programm beendet.")
             break

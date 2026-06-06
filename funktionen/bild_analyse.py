@@ -137,3 +137,31 @@ def sortiere_bilder_verschieben():
     print("\n".join(ausgabe))
     print()
     print(f"Bericht wurde gespeichert unter: {bericht_pfad}")
+
+
+def finder_ordner_auswaehlen():
+    print()
+    print("=========================")
+    print("Finder-Ordner auswählen")
+    print("=========================")
+    print()
+    print("Gib den Pfad zu einem Ordner ein.")
+    print("Tipp: Du kannst einen Ordner aus dem Finder ins Terminal ziehen.")
+    print()
+
+    ordner_pfad = input("Ordnerpfad: ").strip()
+
+    if ordner_pfad.startswith("'") and ordner_pfad.endswith("'"):
+        ordner_pfad = ordner_pfad[1:-1]
+
+    if ordner_pfad.startswith('"') and ordner_pfad.endswith('"'):
+        ordner_pfad = ordner_pfad[1:-1]
+
+    print()
+
+    if os.path.exists(ordner_pfad) and os.path.isdir(ordner_pfad):
+        print("Ordner gefunden ✅")
+        print(f"Pfad: {ordner_pfad}")
+    else:
+        print("Ordner wurde nicht gefunden ❌")
+        print("Bitte prüfe den Pfad.")
