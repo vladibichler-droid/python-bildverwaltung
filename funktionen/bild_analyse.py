@@ -145,7 +145,7 @@ def sortiere_bilder_verschieben():
 def finder_ordner_auswaehlen():
     print()
     print("=========================")
-    print("Jahresordner-Vorschau")
+    print("Jahresordner erstellen")
     print("=========================")
     print()
     print("Gib den Pfad zu einem Ordner ein.")
@@ -200,6 +200,38 @@ def finder_ordner_auswaehlen():
         print()
 
     print(f"Gefundene Bilddateien gesamt: {sum(jahre.values())}")
+    print()
+    print("ACHTUNG:")
+    print("Es werden jetzt nur Jahresordner erstellt.")
+    print("Es werden noch keine Bilder verschoben.")
+    print()
+
+    bestaetigung = input("Jahresordner wirklich erstellen? ja/nein: ")
+
+    if bestaetigung.lower() != "ja":
+        print()
+        print("Abgebrochen. Es wurden keine Ordner erstellt.")
+        return
+
+    erstellt = 0
+    vorhanden = 0
+
+    for jahr in sorted(jahre.keys()):
+        jahresordner = os.path.join(ordner_pfad, jahr)
+
+        if os.path.exists(jahresordner):
+            print(f"Bereits vorhanden: {jahr}")
+            vorhanden += 1
+        else:
+            os.mkdir(jahresordner)
+            print(f"Erstellt: {jahr}")
+            erstellt += 1
+
+    print()
+    print("Jahresordner-Erstellung abgeschlossen ✅")
+    print(f"Neu erstellt: {erstellt}")
+    print(f"Bereits vorhanden: {vorhanden}")
+
 
 def duplikate_finden():
     print()

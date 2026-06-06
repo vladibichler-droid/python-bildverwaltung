@@ -13,15 +13,15 @@ def projektinformationen():
     print("=========================")
     print()
     print("Projekt: Python Bildverwaltung")
-    print("Version: 23")
+    print("Version: 22B")
     print()
     print("Vorhandene Funktionen:")
     print("- Bildanalyse")
     print("- Analysebericht anzeigen")
     print("- Bilder nach Dateityp verschieben")
     print("- Finder-Ordner auswählen")
-    print("- Dateitypen im Finder-Ordner zählen")
-    print("- Vorschau der Ordnerstruktur")
+    print("- Duplikate suchen")
+    print("- Jahresordner erstellen")
     print()
 
 
@@ -87,6 +87,7 @@ def menue():
             print()
             print("Programm beendet.")
             break
+
         else:
             print()
             print("Ungültige Eingabe.")
