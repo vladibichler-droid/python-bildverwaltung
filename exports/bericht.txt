@@ -1,51 +1,13 @@
 Bildanalyse-Bericht
 ===================
 
-KOPIERMODUS
-Die Bilder werden kopiert.
-Die Originale bleiben im Ordner 'bilder'.
+VERSCHIEBEMODUS
+Die Bilder wurden verschoben.
 
-Automatisch erstellte Ordner:
-
-sortiert
-sortiert/PNG
-sortiert/JPEG
-
-Kopierte Bilder:
+Verschobene Bilder:
 
 0E4034E9-B674-42B5-B260-805B79ADC575.png -> sortiert/PNG
 0A2FF07E-A412-4B18-BDB1-7646ACE9652C.png -> sortiert/PNG
 0ED08539-FB35-4FFE-85C0-BCAD7343C0AE_1_105_c.jpeg -> sortiert/JPEG
 
-Dateitypen:
-
-.png: 2
-.jpeg: 1
-
-Bildinformationen:
-
-Name: 0E4034E9-B674-42B5-B260-805B79ADC575.png
-Größe: 1.93 MB
-
-Name: 0A2FF07E-A412-4B18-BDB1-7646ACE9652C.png
-Größe: 0.40 MB
-
-Name: 0ED08539-FB35-4FFE-85C0-BCAD7343C0AE_1_105_c.jpeg
-Größe: 0.09 MB
-
-Insgesamt: 3 Bilddateien gefunden.
-Gesamtgröße aller Bilder: 2.42 MB
-
-Größtes Bild:
-0E4034E9-B674-42B5-B260-805B79ADC575.png
-1.93 MB
-
-Kleinstes Bild:
-0ED08539-FB35-4FFE-85C0-BCAD7343C0AE_1_105_c.jpeg
-0.09 MB
-
-Bilder nach Größe sortiert:
-
-1. 0E4034E9-B674-42B5-B260-805B79ADC575.png - 1.93 MB
-2. 0A2FF07E-A412-4B18-BDB1-7646ACE9652C.png - 0.40 MB
-3. 0ED08539-FB35-4FFE-85C0-BCAD7343C0AE_1_105_c.jpeg - 0.09 MB
+Insgesamt verschoben: 3 Bilddateien
