@@ -1,17 +1,23 @@
 import os
+import shutil
 from PIL import Image
+
+
+def erstelle_export_ordner():
+    if not os.path.exists("exports"):
+        os.mkdir("exports")
 
 
 def analysiere_bilder():
     such_ordner = ["bilder", "sortiert"]
-
     export_ordner = "exports"
     bericht_datei = "bericht.txt"
 
     bild_endungen = [".jpg", ".jpeg", ".png", ".heic", ".gif", ".webp"]
 
-    ausgabe = []
+    erstelle_export_ordner()
 
+    ausgabe = []
     ausgabe.append("Bildanalyse-Bericht")
     ausgabe.append("===================")
     ausgabe.append("")
@@ -24,9 +30,7 @@ def analysiere_bilder():
         if os.path.exists(basis_ordner):
             for aktueller_ordner, unterordner, dateien in os.walk(basis_ordner):
                 for datei in dateien:
-                    datei_klein = datei.lower()
-
-                    if datei_klein.endswith(tuple(bild_endungen)):
+                    if datei.lower().endswith(tuple(bild_endungen)):
                         pfad = os.path.join(aktueller_ordner, datei)
                         bild_pfade.append(pfad)
 
@@ -52,5 +56,84 @@ def analysiere_bilder():
         datei.write("\n".join(ausgabe))
 
     print("\n".join(ausgabe))
-    print("")
+    print()
+    print(f"Bericht wurde gespeichert unter: {bericht_pfad}")
+
+
+def sortiere_bilder_verschieben():
+    bilder_ordner = "bilder"
+    sortier_ordner = "sortiert"
+    export_ordner = "exports"
+    bericht_datei = "bericht.txt"
+
+    bild_endungen = [".jpg", ".jpeg", ".png", ".heic", ".gif", ".webp"]
+
+    print()
+    print("=========================")
+    print("Bilder sortieren")
+    print("=========================")
+    print()
+    print("ACHTUNG:")
+    print("Die Bilder werden aus dem Ordner 'bilder' entfernt")
+    print("und nach 'sortiert' verschoben.")
+    print()
+
+    bestaetigung = input("Möchtest du wirklich verschieben? ja/nein: ")
+
+    if bestaetigung.lower() != "ja":
+        print()
+        print("Abgebrochen. Es wurde nichts verschoben.")
+        return
+
+    erstelle_export_ordner()
+
+    if not os.path.exists(bilder_ordner):
+        print("Der Ordner 'bilder' wurde nicht gefunden.")
+        return
+
+    if not os.path.exists(sortier_ordner):
+        os.mkdir(sortier_ordner)
+
+    ausgabe = []
+    ausgabe.append("Sortier-Bericht")
+    ausgabe.append("===============")
+    ausgabe.append("")
+    ausgabe.append("VERSCHIEBEMODUS")
+    ausgabe.append("")
+
+    verschoben = 0
+
+    for datei in os.listdir(bilder_ordner):
+        datei_klein = datei.lower()
+
+        if datei_klein.endswith(tuple(bild_endungen)):
+            endung = os.path.splitext(datei_klein)[1]
+            ordner_name = endung.replace(".", "").upper()
+
+            ziel_ordner = os.path.join(sortier_ordner, ordner_name)
+
+            if not os.path.exists(ziel_ordner):
+                os.mkdir(ziel_ordner)
+
+            quell_pfad = os.path.join(bilder_ordner, datei)
+            ziel_pfad = os.path.join(ziel_ordner, datei)
+
+            if os.path.exists(ziel_pfad):
+                ausgabe.append(f"Übersprungen, Datei existiert bereits: {datei}")
+            else:
+                shutil.move(quell_pfad, ziel_pfad)
+                ausgabe.append(f"{datei} -> {ziel_ordner}")
+                verschoben += 1
+
+    ausgabe.append("")
+    ausgabe.append(f"Insgesamt verschoben: {verschoben}")
+
+    bericht_pfad = os.path.join(export_ordner, bericht_datei)
+
+    with open(bericht_pfad, "w", encoding="utf-8") as datei:
+        datei.write("\n".join(ausgabe))
+
+    print()
+    print("\n".join(ausgabe))
+    print()
     print(f"Bericht wurde gespeichert unter: {bericht_pfad}")
