@@ -1,6 +1,8 @@
 import os
 import shutil
 import hashlib
+import datetime
+
 from PIL import Image
 
 
@@ -143,7 +145,7 @@ def sortiere_bilder_verschieben():
 def finder_ordner_auswaehlen():
     print()
     print("=========================")
-    print("Finder-Ordner sortieren")
+    print("Jahresordner-Vorschau")
     print("=========================")
     print()
     print("Gib den Pfad zu einem Ordner ein.")
@@ -158,16 +160,10 @@ def finder_ordner_auswaehlen():
     if ordner_pfad.startswith('"') and ordner_pfad.endswith('"'):
         ordner_pfad = ordner_pfad[1:-1]
 
-    print()
-
     if not os.path.exists(ordner_pfad) or not os.path.isdir(ordner_pfad):
+        print()
         print("Ordner wurde nicht gefunden ❌")
-        print("Bitte prüfe den Pfad.")
         return
-
-    print("Ordner gefunden ✅")
-    print(f"Pfad: {ordner_pfad}")
-    print()
 
     bild_endungen = (
         ".jpg",
@@ -178,58 +174,32 @@ def finder_ordner_auswaehlen():
         ".webp",
     )
 
-    bilder = []
+    jahre = {}
 
-    for datei in os.listdir(ordner_pfad):
-        if datei.lower().endswith(bild_endungen):
-            bilder.append(datei)
+    for aktueller_ordner, unterordner, dateien in os.walk(ordner_pfad):
+        for datei in dateien:
+            if not datei.lower().endswith(bild_endungen):
+                continue
 
-    if len(bilder) == 0:
-        print("Keine Bilddateien gefunden.")
-        return
+            pfad = os.path.join(aktueller_ordner, datei)
+            zeitstempel = os.path.getmtime(pfad)
+            jahr = str(datetime.datetime.fromtimestamp(zeitstempel).year)
 
-    print(f"Gefundene Bilddateien: {len(bilder)}")
+            if jahr in jahre:
+                jahre[jahr] += 1
+            else:
+                jahre[jahr] = 1
+
     print()
-    print("ACHTUNG:")
-    print("Die Bilder werden wirklich verschoben.")
-    print("Es werden Unterordner wie PNG, JPEG, HEIC erstellt.")
+    print("Vorschau der Jahresordner:")
     print()
 
-    bestaetigung = input("Möchtest du wirklich sortieren? ja/nein: ")
-
-    if bestaetigung.lower() != "ja":
+    for jahr, anzahl in sorted(jahre.items()):
+        print(f"{jahr}")
+        print(f"└── {anzahl} Bilder")
         print()
-        print("Abgebrochen. Es wurde nichts verschoben.")
-        return
 
-    verschoben = 0
-    uebersprungen = 0
-
-    for bild in bilder:
-        endung = os.path.splitext(bild.lower())[1]
-        ordner_name = endung.replace(".", "").upper()
-
-        ziel_ordner = os.path.join(ordner_pfad, ordner_name)
-
-        if not os.path.exists(ziel_ordner):
-            os.mkdir(ziel_ordner)
-
-        quell_pfad = os.path.join(ordner_pfad, bild)
-        ziel_pfad = os.path.join(ziel_ordner, bild)
-
-        if os.path.exists(ziel_pfad):
-            print(f"Übersprungen, existiert bereits: {bild}")
-            uebersprungen += 1
-        else:
-            shutil.move(quell_pfad, ziel_pfad)
-            print(f"Verschoben: {bild} -> {ordner_name}")
-            verschoben += 1
-
-    print()
-    print("Sortierung abgeschlossen ✅")
-    print(f"Verschoben: {verschoben}")
-    print(f"Übersprungen: {uebersprungen}")
-
+    print(f"Gefundene Bilddateien gesamt: {sum(jahre.values())}")
 
 def duplikate_finden():
     print()
