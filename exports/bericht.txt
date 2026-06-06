@@ -1,10 +1,6 @@
 Bildanalyse-Bericht
 ===================
 
-DUPLIKAT-PRÜFUNG
-Es werden keine Dateien gelöscht oder verschoben.
+BILDAUFLÖSUNG
 
-Geprüfte Bilddateien: 3
-Duplikat-Gruppen gefunden: 0
-
-Keine Duplikate gefunden.
+Geprüfte Bilddateien: 0
