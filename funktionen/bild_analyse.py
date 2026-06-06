@@ -142,7 +142,7 @@ def sortiere_bilder_verschieben():
 def finder_ordner_auswaehlen():
     print()
     print("=========================")
-    print("Finder-Ordner auswählen")
+    print("Finder-Ordner sortieren")
     print("=========================")
     print()
     print("Gib den Pfad zu einem Ordner ein.")
@@ -159,46 +159,74 @@ def finder_ordner_auswaehlen():
 
     print()
 
-    if os.path.exists(ordner_pfad) and os.path.isdir(ordner_pfad):
-        print("Ordner gefunden ✅")
-        print(f"Pfad: {ordner_pfad}")
-        print()
-
-        bild_endungen = (
-            ".jpg",
-            ".jpeg",
-            ".png",
-            ".heic",
-            ".gif",
-            ".webp"
-        )
-
-        dateitypen = {}
-
-        for datei in os.listdir(ordner_pfad):
-            datei_klein = datei.lower()
-
-            if datei_klein.endswith(bild_endungen):
-                endung = os.path.splitext(datei_klein)[1]
-                ordner_name = endung.replace(".", "").upper()
-
-                if ordner_name in dateitypen:
-                    dateitypen[ordner_name] += 1
-                else:
-                    dateitypen[ordner_name] = 1
-
-        gesamt = sum(dateitypen.values())
-
-        print("Vorschau der Ordnerstruktur:")
-        print()
-
-        for ordner_name, anzahl in dateitypen.items():
-            print(f"{ordner_name}")
-            print(f"└── {anzahl} Bilder")
-            print()
-
-        print(f"Gefundene Bilddateien gesamt: {gesamt}")
-
-    else:
+    if not os.path.exists(ordner_pfad) or not os.path.isdir(ordner_pfad):
         print("Ordner wurde nicht gefunden ❌")
         print("Bitte prüfe den Pfad.")
+        return
+
+    print("Ordner gefunden ✅")
+    print(f"Pfad: {ordner_pfad}")
+    print()
+
+    bild_endungen = (
+        ".jpg",
+        ".jpeg",
+        ".png",
+        ".heic",
+        ".gif",
+        ".webp"
+    )
+
+    bilder = []
+
+    for datei in os.listdir(ordner_pfad):
+        datei_klein = datei.lower()
+
+        if datei_klein.endswith(bild_endungen):
+            bilder.append(datei)
+
+    if len(bilder) == 0:
+        print("Keine Bilddateien gefunden.")
+        return
+
+    print(f"Gefundene Bilddateien: {len(bilder)}")
+    print()
+    print("ACHTUNG:")
+    print("Die Bilder werden wirklich verschoben.")
+    print("Es werden Unterordner wie PNG, JPEG, HEIC erstellt.")
+    print()
+
+    bestaetigung = input("Möchtest du wirklich sortieren? ja/nein: ")
+
+    if bestaetigung.lower() != "ja":
+        print()
+        print("Abgebrochen. Es wurde nichts verschoben.")
+        return
+
+    verschoben = 0
+    uebersprungen = 0
+
+    for bild in bilder:
+        endung = os.path.splitext(bild.lower())[1]
+        ordner_name = endung.replace(".", "").upper()
+
+        ziel_ordner = os.path.join(ordner_pfad, ordner_name)
+
+        if not os.path.exists(ziel_ordner):
+            os.mkdir(ziel_ordner)
+
+        quell_pfad = os.path.join(ordner_pfad, bild)
+        ziel_pfad = os.path.join(ziel_ordner, bild)
+
+        if os.path.exists(ziel_pfad):
+            print(f"Übersprungen, existiert bereits: {bild}")
+            uebersprungen += 1
+        else:
+            shutil.move(quell_pfad, ziel_pfad)
+            print(f"Verschoben: {bild} -> {ordner_name}")
+            verschoben += 1
+
+    print()
+    print("Sortierung abgeschlossen ✅")
+    print(f"Verschoben: {verschoben}")
+    print(f"Übersprungen: {uebersprungen}")
