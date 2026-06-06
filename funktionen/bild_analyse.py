@@ -162,6 +162,25 @@ def finder_ordner_auswaehlen():
     if os.path.exists(ordner_pfad) and os.path.isdir(ordner_pfad):
         print("Ordner gefunden ✅")
         print(f"Pfad: {ordner_pfad}")
+        print()
+
+        bild_endungen = (
+            ".jpg",
+            ".jpeg",
+            ".png",
+            ".heic",
+            ".gif",
+            ".webp"
+        )
+
+        anzahl_bilder = 0
+
+        for datei in os.listdir(ordner_pfad):
+            if datei.lower().endswith(bild_endungen):
+                anzahl_bilder += 1
+
+        print(f"Gefundene Bilddateien: {anzahl_bilder}")
+
     else:
         print("Ordner wurde nicht gefunden ❌")
         print("Bitte prüfe den Pfad.")
