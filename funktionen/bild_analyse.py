@@ -3,7 +3,8 @@ from PIL import Image
 
 
 def analysiere_bilder():
-    bilder_ordner = "bilder"
+    such_ordner = ["bilder", "sortiert"]
+
     export_ordner = "exports"
     bericht_datei = "bericht.txt"
 
@@ -19,13 +20,15 @@ def analysiere_bilder():
 
     bild_pfade = []
 
-    for aktueller_ordner, unterordner, dateien in os.walk(bilder_ordner):
-        for datei in dateien:
-            datei_klein = datei.lower()
+    for basis_ordner in such_ordner:
+        if os.path.exists(basis_ordner):
+            for aktueller_ordner, unterordner, dateien in os.walk(basis_ordner):
+                for datei in dateien:
+                    datei_klein = datei.lower()
 
-            if datei_klein.endswith(tuple(bild_endungen)):
-                pfad = os.path.join(aktueller_ordner, datei)
-                bild_pfade.append(pfad)
+                    if datei_klein.endswith(tuple(bild_endungen)):
+                        pfad = os.path.join(aktueller_ordner, datei)
+                        bild_pfade.append(pfad)
 
     for pfad in bild_pfade:
         try:
