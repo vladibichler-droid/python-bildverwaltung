@@ -2,6 +2,7 @@ from funktionen.bild_analyse import (
     analysiere_bilder,
     sortiere_bilder_verschieben,
     finder_ordner_auswaehlen,
+    duplikate_finden,
 )
 
 
@@ -12,7 +13,7 @@ def projektinformationen():
     print("=========================")
     print()
     print("Projekt: Python Bildverwaltung")
-    print("Version: 21D")
+    print("Version: 23")
     print()
     print("Vorhandene Funktionen:")
     print("- Bildanalyse")
@@ -52,7 +53,8 @@ def menue():
         print("3 - Analysebericht anzeigen")
         print("4 - Bilder sortieren")
         print("5 - Finder-Ordner auswählen")
-        print("6 - Programm beenden")
+        print("6 - Duplikate suchen")
+        print("7 - Programm beenden")
         print()
 
         auswahl = input("Auswahl: ")
@@ -78,10 +80,13 @@ def menue():
             input("\nDrücke Enter, um zum Menü zurückzukehren...")
 
         elif auswahl == "6":
+            duplikate_finden()
+            input("\nDrücke Enter, um zum Menü zurückzukehren...")
+
+        elif auswahl == "7":
             print()
             print("Programm beendet.")
             break
-
         else:
             print()
             print("Ungültige Eingabe.")

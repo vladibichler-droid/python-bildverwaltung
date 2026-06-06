@@ -1,5 +1,6 @@
 import os
 import shutil
+import hashlib
 from PIL import Image
 
 
@@ -174,15 +175,13 @@ def finder_ordner_auswaehlen():
         ".png",
         ".heic",
         ".gif",
-        ".webp"
+        ".webp",
     )
 
     bilder = []
 
     for datei in os.listdir(ordner_pfad):
-        datei_klein = datei.lower()
-
-        if datei_klein.endswith(bild_endungen):
+        if datei.lower().endswith(bild_endungen):
             bilder.append(datei)
 
     if len(bilder) == 0:
@@ -230,3 +229,69 @@ def finder_ordner_auswaehlen():
     print("Sortierung abgeschlossen ✅")
     print(f"Verschoben: {verschoben}")
     print(f"Übersprungen: {uebersprungen}")
+
+
+def duplikate_finden():
+    print()
+    print("=========================")
+    print("Duplikate suchen")
+    print("=========================")
+    print()
+    print("Gib den Pfad zu einem Ordner ein.")
+    print("Tipp: Du kannst einen Ordner aus dem Finder ins Terminal ziehen.")
+    print()
+
+    ordner_pfad = input("Ordnerpfad: ").strip()
+
+    if ordner_pfad.startswith("'") and ordner_pfad.endswith("'"):
+        ordner_pfad = ordner_pfad[1:-1]
+
+    if ordner_pfad.startswith('"') and ordner_pfad.endswith('"'):
+        ordner_pfad = ordner_pfad[1:-1]
+
+    if not os.path.exists(ordner_pfad) or not os.path.isdir(ordner_pfad):
+        print()
+        print("Ordner wurde nicht gefunden ❌")
+        return
+
+    bild_endungen = (
+        ".jpg",
+        ".jpeg",
+        ".png",
+        ".heic",
+        ".gif",
+        ".webp",
+    )
+
+    hashes = {}
+    duplikate = []
+
+    for aktueller_ordner, unterordner, dateien in os.walk(ordner_pfad):
+        for datei in dateien:
+            if not datei.lower().endswith(bild_endungen):
+                continue
+
+            pfad = os.path.join(aktueller_ordner, datei)
+
+            with open(pfad, "rb") as bilddatei:
+                datei_hash = hashlib.md5(bilddatei.read()).hexdigest()
+
+            if datei_hash in hashes:
+                duplikate.append((hashes[datei_hash], pfad))
+            else:
+                hashes[datei_hash] = pfad
+
+    print()
+
+    if len(duplikate) == 0:
+        print("Keine Duplikate gefunden ✅")
+    else:
+        print("Gefundene Duplikate:")
+        print()
+
+        for original, kopie in duplikate:
+            print(f"Original: {original}")
+            print(f"Kopie:    {kopie}")
+            print()
+
+        print(f"Insgesamt gefundene Duplikate: {len(duplikate)}")
