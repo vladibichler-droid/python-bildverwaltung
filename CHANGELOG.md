@@ -1,38 +1,49 @@
-CHANGELOG
+# CHANGELOG.md
 
-Version 5C
+```md
+# Changelog
 
-* CHANGELOG.md erstellt
-* Projektverlauf dokumentiert
+## Version 31
+- README erstellt
+- CHANGELOG erstellt
+- Projektdokumentation ergänzt
 
-Version 5B
+## Version 30
+- Abschlussbericht verbessert
+- Automatikmodus zeigt Statistiken an
 
-* Projektstruktur erweitert
-* Ordner exports erstellt
-* README.md erstellt
+## Version 29
+- Automatikmodus hinzugefügt
 
-Version 5A
+## Version 28B
+- Standardordner für Duplikate
+- Standardordner für Aufnahmedatum-Sortierung
 
-* Bildanalyse aus main.py ausgelagert
-* Datei bild_analyse.py erstellt
-* Ordner funktionen erstellt
+## Version 28A
+- Standardordner für Jahresordner
 
-Version 5
+## Version 27
+- Duplikate werden in eigenen Ordner verschoben
 
-* Größtes Bild finden
+## Version 26
+- Bilder nach Aufnahmedatum (EXIF) sortieren
 
-Version 4
+## Version 25
+- Projektstruktur aufgeräumt
+- Funktionen ausgelagert
 
-* Gesamtgröße aller Bilder berechnen
+## Version 22B
+- Jahresordner werden tatsächlich erstellt
 
-Version 3
+## Version 21
+- Finder-Ordner auswählen
 
-* Bildgrößen anzeigen
+## Version 20
+- Menüsystem erweitert
 
-Version 2
-
-* Nur Bilddateien erkennen
-
-Version 1
-
-* Bilder im Ordner anzeigen
+## Frühere Versionen
+- Bildanalyse
+- Berichtexport
+- Dateityp-Erkennung
+- Bildauflösung
+- Sortierfunktionen

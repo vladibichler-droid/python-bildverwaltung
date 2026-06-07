@@ -1,76 +1,27 @@
-Python Bildverwaltung
+# Python Bildverwaltung
 
-Ein Python-Projekt zur Analyse und späteren Verwaltung von Bilddateien.
+## Projektbeschreibung
 
-Funktionen
+Python Bildverwaltung ist ein Lern- und Verwaltungsprojekt für Bilddateien.
 
-Aktuell unterstützt das Projekt:
+Das Programm kann:
 
-* Bilddateien erkennen
-* Bilddateien zählen
-* Bildgrößen anzeigen
-* Gesamtgröße aller Bilder berechnen
-* Größtes Bild finden
+- Bilder analysieren
+- Bilder nach Dateityp sortieren
+- Duplikate erkennen
+- Duplikate verschieben
+- Jahresordner erstellen
+- Bilder nach Aufnahmedatum (EXIF) sortieren
+- Automatikmodus ausführen
+- Analyseberichte erstellen
 
-Projektstruktur
+---
 
-Python Bildverwaltung
-├── README.md
-├── bilder
-├── exports
-├── funktionen
-│   └── bild_analyse.py
-└── main.py
+## Voraussetzungen
 
-Verwendete Sprache
+Python 3
 
-* Python 3
+Benötigte Bibliothek:
 
-Aktueller Entwicklungsstand
-
-Version 1
-
-* Bilder im Ordner anzeigen
-
-Version 2
-
-* Nur Bilddateien erkennen
-
-Version 3
-
-* Bildgrößen anzeigen
-
-Version 4
-
-* Gesamtgröße aller Bilder berechnen
-
-Version 5
-
-* Größtes Bild finden
-
-Version 5A
-
-* Bildanalyse in eigene Datei ausgelagert
-
-Version 5B
-
-* Projektstruktur erweitert
-
-Starten
-
-Im Projektordner ausführen:
-
-python3 main.py
-
-Geplante Funktionen
-
-* Kleinstes Bild finden
-* Bilder nach Größe sortieren
-* Bilder nach Datum sortieren
-* Duplikate erkennen
-* Automatische Bildsortierung
-* Berichte exportieren
-
-Autor
-
-Vladislav Bichler
+```bash
+pip install pillow
