@@ -2,6 +2,9 @@ from funktionen.bild_analyse import (
     analysiere_bilder,
     sortiere_bilder_verschieben,
     finder_ordner_auswaehlen,
+)
+
+from funktionen.duplikate import (
     duplikate_finden,
 )
 
