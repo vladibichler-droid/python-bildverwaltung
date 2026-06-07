@@ -1,11 +1,14 @@
 from funktionen.bild_analyse import (
     analysiere_bilder,
     sortiere_bilder_verschieben,
-    finder_ordner_auswaehlen,
 )
 
 from funktionen.duplikate import (
     duplikate_finden,
+)
+
+from funktionen.jahresordner import (
+    finder_ordner_auswaehlen,
 )
 
 
@@ -16,15 +19,14 @@ def projektinformationen():
     print("=========================")
     print()
     print("Projekt: Python Bildverwaltung")
-    print("Version: 22B")
+    print("Version: 25D")
     print()
     print("Vorhandene Funktionen:")
     print("- Bildanalyse")
     print("- Analysebericht anzeigen")
     print("- Bilder nach Dateityp verschieben")
-    print("- Finder-Ordner auswählen")
-    print("- Duplikate suchen")
     print("- Jahresordner erstellen")
+    print("- Duplikate suchen")
     print()
 
 
@@ -55,7 +57,7 @@ def menue():
         print("2 - Projektinformationen")
         print("3 - Analysebericht anzeigen")
         print("4 - Bilder sortieren")
-        print("5 - Finder-Ordner auswählen")
+        print("5 - Jahresordner erstellen")
         print("6 - Duplikate suchen")
         print("7 - Programm beenden")
         print()
