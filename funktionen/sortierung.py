@@ -1,9 +1,12 @@
 import os
 import shutil
 
+from PIL import Image
+
 from funktionen.helper import (
     BILD_ENDUNGEN,
     erstelle_export_ordner,
+    bereinige_ordnerpfad,
 )
 
 
@@ -74,3 +77,132 @@ def sortiere_bilder_verschieben():
     print("\n".join(ausgabe))
     print()
     print(f"Bericht wurde gespeichert unter: {bericht_pfad}")
+
+
+def lese_aufnahmedatum(bild_pfad):
+    try:
+        with Image.open(bild_pfad) as bild:
+            exif_daten = bild.getexif()
+
+        aufnahmedatum = exif_daten.get(36867)
+
+        if aufnahmedatum is None:
+            aufnahmedatum = exif_daten.get(306)
+
+        if aufnahmedatum is None:
+            return None
+
+        jahr = aufnahmedatum[0:4]
+        monat = aufnahmedatum[5:7]
+
+        return jahr, monat
+
+    except Exception:
+        return None
+
+
+def erstelle_eindeutigen_zielpfad(ziel_pfad):
+    if not os.path.exists(ziel_pfad):
+        return ziel_pfad
+
+    ordner = os.path.dirname(ziel_pfad)
+    dateiname = os.path.basename(ziel_pfad)
+
+    name, endung = os.path.splitext(dateiname)
+
+    nummer = 1
+
+    while True:
+        neuer_name = f"{name}_{nummer}{endung}"
+        neuer_pfad = os.path.join(ordner, neuer_name)
+
+        if not os.path.exists(neuer_pfad):
+            return neuer_pfad
+
+        nummer += 1
+
+
+def sortiere_bilder_nach_aufnahmedatum():
+    print()
+    print("=========================")
+    print("Bilder nach Aufnahmedatum sortieren")
+    print("=========================")
+    print()
+    print("Gib den Pfad zu einem Ordner ein.")
+    print("Tipp: Du kannst einen Ordner aus dem Finder ins Terminal ziehen.")
+    print()
+
+    ordner_pfad = input("Ordnerpfad: ")
+    ordner_pfad = bereinige_ordnerpfad(ordner_pfad)
+
+    if not os.path.exists(ordner_pfad) or not os.path.isdir(ordner_pfad):
+        print("Ordner wurde nicht gefunden ❌")
+        return
+
+    ziel_basis_ordner = os.path.join(ordner_pfad, "nach_aufnahmedatum")
+
+    bilder = []
+
+    for aktueller_ordner, unterordner, dateien in os.walk(ordner_pfad):
+        if aktueller_ordner.startswith(ziel_basis_ordner):
+            continue
+
+        for datei in dateien:
+            if datei.lower().endswith(BILD_ENDUNGEN):
+                bild_pfad = os.path.join(aktueller_ordner, datei)
+                bilder.append(bild_pfad)
+
+    if len(bilder) == 0:
+        print("Keine Bilddateien gefunden.")
+        return
+
+    print()
+    print(f"Gefundene Bilddateien: {len(bilder)}")
+    print()
+    print("ACHTUNG:")
+    print("Die Bilder werden wirklich verschoben.")
+    print("Zielstruktur:")
+    print("nach_aufnahmedatum/Jahr/Monat")
+    print()
+    print("Bilder ohne Aufnahmedatum landen in:")
+    print("nach_aufnahmedatum/UNBEKANNT")
+    print()
+
+    bestaetigung = input("Wirklich nach Aufnahmedatum sortieren? ja/nein: ")
+
+    if bestaetigung.lower() != "ja":
+        print("Abgebrochen.")
+        return
+
+    if not os.path.exists(ziel_basis_ordner):
+        os.mkdir(ziel_basis_ordner)
+
+    verschoben = 0
+    unbekannt = 0
+
+    for bild_pfad in bilder:
+        aufnahmedatum = lese_aufnahmedatum(bild_pfad)
+
+        if aufnahmedatum is None:
+            ziel_ordner = os.path.join(ziel_basis_ordner, "UNBEKANNT")
+            unbekannt += 1
+        else:
+            jahr, monat = aufnahmedatum
+            ziel_ordner = os.path.join(ziel_basis_ordner, jahr, monat)
+
+        if not os.path.exists(ziel_ordner):
+            os.makedirs(ziel_ordner)
+
+        dateiname = os.path.basename(bild_pfad)
+        ziel_pfad = os.path.join(ziel_ordner, dateiname)
+        ziel_pfad = erstelle_eindeutigen_zielpfad(ziel_pfad)
+
+        shutil.move(bild_pfad, ziel_pfad)
+        verschoben += 1
+
+        print(f"Verschoben: {dateiname} -> {ziel_ordner}")
+
+    print()
+    print("Sortierung nach Aufnahmedatum abgeschlossen ✅")
+    print(f"Verschoben: {verschoben}")
+    print(f"Ohne Aufnahmedatum: {unbekannt}")

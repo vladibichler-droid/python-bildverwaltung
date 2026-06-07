@@ -4,6 +4,7 @@ from funktionen.bild_analyse import (
 
 from funktionen.sortierung import (
     sortiere_bilder_verschieben,
+    sortiere_bilder_nach_aufnahmedatum,
 )
 
 from funktionen.duplikate import (
@@ -22,7 +23,7 @@ def projektinformationen():
     print("=========================")
     print()
     print("Projekt: Python Bildverwaltung")
-    print("Version: 25F")
+    print("Version: 26")
     print()
     print("Vorhandene Funktionen:")
     print("- Bildanalyse")
@@ -30,6 +31,7 @@ def projektinformationen():
     print("- Bilder nach Dateityp verschieben")
     print("- Jahresordner erstellen")
     print("- Duplikate suchen")
+    print("- Bilder nach Aufnahmedatum sortieren")
     print()
 
 
@@ -59,10 +61,11 @@ def menue():
         print("1 - Bildanalyse starten")
         print("2 - Projektinformationen")
         print("3 - Analysebericht anzeigen")
-        print("4 - Bilder sortieren")
+        print("4 - Bilder nach Dateityp sortieren")
         print("5 - Jahresordner erstellen")
         print("6 - Duplikate suchen")
-        print("7 - Programm beenden")
+        print("7 - Bilder nach Aufnahmedatum sortieren")
+        print("8 - Programm beenden")
         print()
 
         auswahl = input("Auswahl: ")
@@ -92,6 +95,10 @@ def menue():
             input("\nDrücke Enter, um zum Menü zurückzukehren...")
 
         elif auswahl == "7":
+            sortiere_bilder_nach_aufnahmedatum()
+            input("\nDrücke Enter, um zum Menü zurückzukehren...")
+
+        elif auswahl == "8":
             print()
             print("Programm beendet.")
             break
