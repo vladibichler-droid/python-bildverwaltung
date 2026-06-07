@@ -9,23 +9,26 @@ from funktionen.helper import (
 )
 
 
-def duplikate_finden():
+def duplikate_finden(automatisch=False):
     print()
     print("=========================")
     print("Duplikate suchen")
     print("=========================")
     print()
 
-    print(f"Standardordner: {STANDARD_BILDER_ORDNER}")
-    print("Enter drücken = Standardordner verwenden")
-    print()
+    if automatisch:
+        ordner_pfad = STANDARD_BILDER_ORDNER
+    else:
+        print(f"Standardordner: {STANDARD_BILDER_ORDNER}")
+        print("Enter drücken = Standardordner verwenden")
+        print()
 
-    ordner_pfad = input("Ordnerpfad: ")
-    ordner_pfad = bereinige_ordnerpfad(ordner_pfad)
+        ordner_pfad = input("Ordnerpfad: ")
+        ordner_pfad = bereinige_ordnerpfad(ordner_pfad)
 
     if not os.path.exists(ordner_pfad) or not os.path.isdir(ordner_pfad):
         print("Ordner wurde nicht gefunden ❌")
-        return
+        return 0
 
     hashes = {}
     duplikate = []
@@ -50,7 +53,7 @@ def duplikate_finden():
     if len(duplikate) == 0:
         print()
         print("Keine Duplikate gefunden ✅")
-        return
+        return 0
 
     print()
     print(f"Gefundene Duplikate: {len(duplikate)}")
@@ -61,18 +64,21 @@ def duplikate_finden():
         print(f"Kopie:    {kopie}")
         print()
 
-    print("ACHTUNG:")
-    print("Die Duplikate werden verschoben.")
-    print("Die Originale bleiben erhalten.")
-    print()
+    if automatisch:
+        bestaetigung = "ja"
+    else:
+        print("ACHTUNG:")
+        print("Die Duplikate werden verschoben.")
+        print("Die Originale bleiben erhalten.")
+        print()
 
-    bestaetigung = input(
-        "Duplikate in Ordner 'duplikate' verschieben? ja/nein: "
-    )
+        bestaetigung = input(
+            "Duplikate in Ordner 'duplikate' verschieben? ja/nein: "
+        )
 
     if bestaetigung.lower() != "ja":
         print("Abgebrochen.")
-        return
+        return 0
 
     duplikate_ordner = os.path.join(
         ordner_pfad,
@@ -120,3 +126,5 @@ def duplikate_finden():
     print("Duplikat-Bereinigung abgeschlossen ✅")
     print(f"Verschobene Duplikate: {verschoben}")
     print(f"Zielordner: {duplikate_ordner}")
+
+    return verschoben

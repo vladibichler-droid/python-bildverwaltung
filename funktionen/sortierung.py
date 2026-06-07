@@ -123,23 +123,30 @@ def erstelle_eindeutigen_zielpfad(ziel_pfad):
         nummer += 1
 
 
-def sortiere_bilder_nach_aufnahmedatum():
+def sortiere_bilder_nach_aufnahmedatum(automatisch=False):
     print()
     print("=========================")
     print("Bilder nach Aufnahmedatum sortieren")
     print("=========================")
     print()
 
-    print(f"Standardordner: {STANDARD_BILDER_ORDNER}")
-    print("Enter drücken = Standardordner verwenden")
-    print()
+    if automatisch:
+        ordner_pfad = STANDARD_BILDER_ORDNER
+    else:
+        print(f"Standardordner: {STANDARD_BILDER_ORDNER}")
+        print("Enter drücken = Standardordner verwenden")
+        print()
 
-    ordner_pfad = input("Ordnerpfad: ")
-    ordner_pfad = bereinige_ordnerpfad(ordner_pfad)
+        ordner_pfad = input("Ordnerpfad: ")
+        ordner_pfad = bereinige_ordnerpfad(ordner_pfad)
 
     if not os.path.exists(ordner_pfad) or not os.path.isdir(ordner_pfad):
         print("Ordner wurde nicht gefunden ❌")
-        return
+        return {
+            "verarbeitet": 0,
+            "mit_aufnahmedatum": 0,
+            "ohne_aufnahmedatum": 0,
+        }
 
     ziel_basis_ordner = os.path.join(ordner_pfad, "nach_aufnahmedatum")
 
@@ -156,7 +163,11 @@ def sortiere_bilder_nach_aufnahmedatum():
 
     if len(bilder) == 0:
         print("Keine Bilddateien gefunden.")
-        return
+        return {
+            "verarbeitet": 0,
+            "mit_aufnahmedatum": 0,
+            "ohne_aufnahmedatum": 0,
+        }
 
     print()
     print(f"Gefundene Bilddateien: {len(bilder)}")
@@ -170,17 +181,25 @@ def sortiere_bilder_nach_aufnahmedatum():
     print("nach_aufnahmedatum/UNBEKANNT")
     print()
 
-    bestaetigung = input("Wirklich nach Aufnahmedatum sortieren? ja/nein: ")
+    if automatisch:
+        bestaetigung = "ja"
+    else:
+        bestaetigung = input("Wirklich nach Aufnahmedatum sortieren? ja/nein: ")
 
     if bestaetigung.lower() != "ja":
         print("Abgebrochen.")
-        return
+        return {
+            "verarbeitet": 0,
+            "mit_aufnahmedatum": 0,
+            "ohne_aufnahmedatum": 0,
+        }
 
     if not os.path.exists(ziel_basis_ordner):
         os.mkdir(ziel_basis_ordner)
 
     verschoben = 0
     unbekannt = 0
+    mit_aufnahmedatum = 0
 
     for bild_pfad in bilder:
         aufnahmedatum = lese_aufnahmedatum(bild_pfad)
@@ -191,6 +210,7 @@ def sortiere_bilder_nach_aufnahmedatum():
         else:
             jahr, monat = aufnahmedatum
             ziel_ordner = os.path.join(ziel_basis_ordner, jahr, monat)
+            mit_aufnahmedatum += 1
 
         if not os.path.exists(ziel_ordner):
             os.makedirs(ziel_ordner)
@@ -208,3 +228,9 @@ def sortiere_bilder_nach_aufnahmedatum():
     print("Sortierung nach Aufnahmedatum abgeschlossen ✅")
     print(f"Verschoben: {verschoben}")
     print(f"Ohne Aufnahmedatum: {unbekannt}")
+
+    return {
+        "verarbeitet": verschoben,
+        "mit_aufnahmedatum": mit_aufnahmedatum,
+        "ohne_aufnahmedatum": unbekannt,
+    }
