@@ -3,6 +3,7 @@ import datetime
 
 from funktionen.helper import (
     BILD_ENDUNGEN,
+    STANDARD_BILDER_ORDNER,
     bereinige_ordnerpfad,
 )
 
@@ -12,6 +13,10 @@ def finder_ordner_auswaehlen():
     print("=========================")
     print("Jahresordner erstellen")
     print("=========================")
+    print()
+
+    print(f"Standardordner: {STANDARD_BILDER_ORDNER}")
+    print("Enter drücken = Standardordner verwenden")
     print()
 
     ordner_pfad = input("Ordnerpfad: ")
@@ -58,4 +63,5 @@ def finder_ordner_auswaehlen():
         if not os.path.exists(jahresordner):
             os.mkdir(jahresordner)
 
+    print()
     print("Jahresordner-Erstellung abgeschlossen ✅")

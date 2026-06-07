@@ -1,3 +1,7 @@
+from funktionen.automatik import (
+    automatikmodus,
+)
+
 from funktionen.bild_analyse import (
     analysiere_bilder,
 )
@@ -23,15 +27,7 @@ def projektinformationen():
     print("=========================")
     print()
     print("Projekt: Python Bildverwaltung")
-    print("Version: 26")
-    print()
-    print("Vorhandene Funktionen:")
-    print("- Bildanalyse")
-    print("- Analysebericht anzeigen")
-    print("- Bilder nach Dateityp verschieben")
-    print("- Jahresordner erstellen")
-    print("- Duplikate suchen")
-    print("- Bilder nach Aufnahmedatum sortieren")
+    print("Version: 29")
     print()
 
 
@@ -65,40 +61,37 @@ def menue():
         print("5 - Jahresordner erstellen")
         print("6 - Duplikate suchen")
         print("7 - Bilder nach Aufnahmedatum sortieren")
-        print("8 - Programm beenden")
+        print("8 - Automatikmodus")
+        print("9 - Programm beenden")
         print()
 
         auswahl = input("Auswahl: ")
 
         if auswahl == "1":
             analysiere_bilder()
-            input("\nDrücke Enter, um zum Menü zurückzukehren...")
 
         elif auswahl == "2":
             projektinformationen()
-            input("Drücke Enter, um zum Menü zurückzukehren...")
 
         elif auswahl == "3":
             bericht_anzeigen()
-            input("Drücke Enter, um zum Menü zurückzukehren...")
 
         elif auswahl == "4":
             sortiere_bilder_verschieben()
-            input("\nDrücke Enter, um zum Menü zurückzukehren...")
 
         elif auswahl == "5":
             finder_ordner_auswaehlen()
-            input("\nDrücke Enter, um zum Menü zurückzukehren...")
 
         elif auswahl == "6":
             duplikate_finden()
-            input("\nDrücke Enter, um zum Menü zurückzukehren...")
 
         elif auswahl == "7":
             sortiere_bilder_nach_aufnahmedatum()
-            input("\nDrücke Enter, um zum Menü zurückzukehren...")
 
         elif auswahl == "8":
+            automatikmodus()
+
+        elif auswahl == "9":
             print()
             print("Programm beendet.")
             break
@@ -106,7 +99,8 @@ def menue():
         else:
             print()
             print("Ungültige Eingabe.")
-            input("Drücke Enter, um zum Menü zurückzukehren...")
+
+        input("\nDrücke Enter, um zum Menü zurückzukehren...")
 
 
 menue()

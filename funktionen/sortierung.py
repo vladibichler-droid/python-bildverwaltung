@@ -5,6 +5,7 @@ from PIL import Image
 
 from funktionen.helper import (
     BILD_ENDUNGEN,
+    STANDARD_BILDER_ORDNER,
     erstelle_export_ordner,
     bereinige_ordnerpfad,
 )
@@ -18,7 +19,7 @@ def sortiere_bilder_verschieben():
 
     print()
     print("=========================")
-    print("Bilder sortieren")
+    print("Bilder nach Dateityp sortieren")
     print("=========================")
     print()
 
@@ -128,8 +129,9 @@ def sortiere_bilder_nach_aufnahmedatum():
     print("Bilder nach Aufnahmedatum sortieren")
     print("=========================")
     print()
-    print("Gib den Pfad zu einem Ordner ein.")
-    print("Tipp: Du kannst einen Ordner aus dem Finder ins Terminal ziehen.")
+
+    print(f"Standardordner: {STANDARD_BILDER_ORDNER}")
+    print("Enter drücken = Standardordner verwenden")
     print()
 
     ordner_pfad = input("Ordnerpfad: ")
