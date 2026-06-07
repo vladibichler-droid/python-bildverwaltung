@@ -1,5 +1,8 @@
 from funktionen.bild_analyse import (
     analysiere_bilder,
+)
+
+from funktionen.sortierung import (
     sortiere_bilder_verschieben,
 )
 
@@ -19,7 +22,7 @@ def projektinformationen():
     print("=========================")
     print()
     print("Projekt: Python Bildverwaltung")
-    print("Version: 25D")
+    print("Version: 25F")
     print()
     print("Vorhandene Funktionen:")
     print("- Bildanalyse")
